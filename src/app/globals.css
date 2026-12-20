@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: var(--inter), sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.profile {
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 64px -24px rgb(10 54 51 / 15%);
+}
+.theme-switch {
+  border: 1px solid var(--divider);
+}
+.theme-switch:hover {
+  background: var(--tint);
+  color: var(--highlight);
+}
+.identity {
+  margin-block: clamp(24px, 5vw, 40px) 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--divider);
+}
+h1 {
+  font:
+    650 clamp(2rem, 8.3vw, 3.4rem)/1.1 var(--sora),
+    sans-serif;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.identity p {
+  margin-top: 10px;
+  font-size: clamp(1.125rem, 4vw, 1.375rem);
+  letter-spacing: -0.025em;
+  color: var(--secondary-ink);
+}
+.profile :focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+body,
+.profile,
+.demo,
+.theme-switch,
+.identity,
+p,
+.portfolio {
+  transition:
+    background-color 0.18s ease-in-out,
+    color 0.18s ease-in-out,
+    border-color 0.18s,
+    scale 0.1s;
+}
+.portfolio:active,
+.theme-switch:active {
+  scale: 0.98;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+.intro,
+.demo {
+  padding: clamp(16px, 5vw, 38px);
+  min-width: 0;
+}
+.intro {
+  align-self: center;
+}
+.demo {
+  background: var(--canvas);
+  --fixed: #b44620;
+  font-variant-numeric: tabular-nums;
+}
+.dark .demo {
+  --fixed: #ffa575;
+}
+.demo p {
+  color: var(--secondary-ink);
+}
+.demo h2 {
+  font-family: var(--sora);
+}
+.demo .result {
+  color: var(--highlight);
+  background: var(--tint);
+  border-radius: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 1023px) {
+  .profile {
+    max-width: 600px;
+  }
+}

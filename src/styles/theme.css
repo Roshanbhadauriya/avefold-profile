@@ -1,0 +1,32 @@
+:root {
+  --canvas: #f3f6f5;
+  --card: #fff;
+  --ink: #101818;
+  --secondary-ink: #465858;
+  --divider: #d9e3e2;
+  --highlight: #006a65;
+  --action: #102322;
+  --action-text: #fff;
+  --tint: #e2f5f2;
+  --fold: #6edbd5;
+}
+
+.dark {
+  --canvas: #070a0a;
+  --card: #101616;
+  --ink: #f5fafa;
+  --secondary-ink: #b4c4c3;
+  --divider: #2a3938;
+  --highlight: #6edbd5;
+  --action: #6edbd5;
+  --action-text: #071313;
+  --tint: #173332;
+}
+
+@theme inline {
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--secondary-ink);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--action-text);
+  --color-ring: var(--highlight);
+}
